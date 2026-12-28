@@ -71,6 +71,7 @@ class GemShopSubscriptionCatalogItemSchema(BaseModel):
 class GemShopCatalogDataSchema(BaseModel):
     """GemShopCatalogDataSchema"""
 
+    new_year_pack_available: bool = False
     skins: list[GemShopSkinCatalogItemSchema]
     spawn_events: list[GemShopSpawnEventCatalogItemSchema]
     subscriptions: list[GemShopSubscriptionCatalogItemSchema]

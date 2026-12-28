@@ -138,9 +138,22 @@ class PurchaseHistoryListResponseSchema(BaseModel):
     data: list[PurchaseHistorySchema]
 
 
+class MCPUsageSchema(BaseModel):
+    """MCPUsageSchema"""
+
+    plan: str
+    world: str
+    used: int
+    remaining: int | None = None
+    daily_limit: int | None = None
+    unlimited: bool
+    reset_at: datetime
+
+
 class RateLimitsDataSchema(BaseModel):
     """RateLimitsDataSchema"""
 
+    mcp: MCPUsageSchema | None = None
     account: RateLimitScopeSchema
     data: RateLimitScopeSchema
     action: RateLimitScopeSchema

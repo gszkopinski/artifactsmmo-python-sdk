@@ -35,9 +35,22 @@ class SeasonSchema(BaseModel):
     rewards: list[StatusSeasonRewardSchema]
 
 
+class CommunityEventSchema(BaseModel):
+    """CommunityEventSchema"""
+
+    code: str
+    name: str
+    target: int
+    progress: int
+    contributors: int
+    completed: bool
+    reward: str
+
+
 class StatusSchema(BaseModel):
     """StatusSchema"""
 
+    community_event: CommunityEventSchema | None = None
     version: str
     server_time: datetime
     max_level: int
