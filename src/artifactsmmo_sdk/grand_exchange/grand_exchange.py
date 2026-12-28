@@ -13,6 +13,7 @@ from ..models.common import (
 )
 from ..models.grand_exchange import (
     GEOrderResponseSchema,
+    GEStatsResponseSchema,
 )
 
 
@@ -105,5 +106,17 @@ class GrandExchange(BaseModule):
             "Successfully fetched GE order.",
             {
                 404: "GE order not found.",
+            },
+        )
+
+    def get_ge_stats(self) -> tuple[str, GEStatsResponseSchema | None]:
+        """Fetch open orders and completed trades across the Grand Exchange (cached 3 minutes)."""
+        return self._request(
+            "GET",
+            "/grandexchange/stats",
+            GEStatsResponseSchema,
+            "Successfully fetched GE statistics.",
+            {
+                503: "GE statistics are temporarily unavailable.",
             },
         )
